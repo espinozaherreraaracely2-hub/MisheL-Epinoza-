@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f7ff;
+            color: #243b53;
+        }
+
+        header {
+            background: #12345a;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            color: white;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #63d4ee;
+        }
+
+        .contenedor {
+            width: 90%;
+            max-width: 700px;
+            margin: 45px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px #00000012;
+            text-align: center;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            background: #e0f4ff;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 45px;
+        }
+
+        h1 {
+            color: #12345a;
+            margin-bottom: 25px;
+        }
+
+        .descripcion {
+            margin-bottom: 15px;
+        }
+
+        .dato {
+            background: #f0f7ff;
+            padding: 16px;
+            margin-bottom: 13px;
+            border-radius: 10px;
+            text-align: left;
+            overflow-wrap: anywhere;
+        }
+
+        .dato strong {
+            color: #0086b3;
+        }
+
+        .boton {
+            display: inline-block;
+            background: #12345a;
+            color: white;
+            padding: 15px 30px;
+            margin: 20px 3px 0;
+            border-radius: 30px;
+            text-decoration: none;
+        }
+        .boton3 {
+            display: inline-block;
+            background: #fa3868;
+            color: rgb(96, 16, 226);
+            padding: 15px 30px;
+            margin: 20px 3px 0;
+            border-radius: 30px;
+            text-decoration: none;
+        }
+
+        .boton:hover {
+            background: #087da5;
+        }
+
+        footer {
+            background: #12345a;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+            }
+
+            nav a {
+                margin: 5px;
+                display: inline-block;
+            }
+
+            .contenedor {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>MI PÁGINA WEB</h2>
+
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="nosotros.html">Nosotros</a>
+            <a href="formulario.html">Formulario</a>
+            <a href="perfil.html">Perfil</a>
+        </nav>
+    </header>
+
+    <div class="contenedor">
+
+        <div class="avatar">👤</div>
+
+        <h1>MI PERFIL</h1>
+
+        <p class="descripcion">
+            Información del usuario registrado
+        </p>
+
+        <div class="dato">
+            <strong>Nombres:</strong>
+            <span id="nombres">No registrado</span>
+        </div>
+
+        <div class="dato">
+            <strong>Apellidos:</strong>
+            <span id="apellidos">No registrado</span>
+        </div>
+
+        <div class="dato">
+            <strong>Correo:</strong>
+            <span id="correo">No registrado</span>
+        </div>
+
+        <div class="dato">
+            <strong>Teléfono:</strong>
+            <span id="telefono">No registrado</span>
+        </div>
+
+        <div class="dato">
+            <strong>Fecha de nacimiento:</strong>
+            <span id="fecha">No registrado</span>
+        </div>
+
+        <div class="dato">
+            <strong>Género:</strong>
+            <span id="genero">No registrado</span>
+        </div>
+
+        <div class="dato">
+            <strong>Dirección:</strong>
+            <span id="direccion">No registrado</span>
+        </div>
+
+        <a href="formulario.html" class="boton">
+            Editar mis datos
+        </a>
+
+        <a href="index.html" class="boton">
+            Volver al inicio
+        </a>
+                <a href="index.html" class="boton3">
+            borrar
+        </a>
+
+    </div>
+
+    <footer>
+        <p>© 2026 Mi Página Web | Todos los derechos reservados</p>
+    </footer>
+
+    <script>
+
+        // Recuperar los datos guardados
+        const datosGuardados = localStorage.getItem("datosUsuario");
+
+        if (datosGuardados) {
+
+            const datos = JSON.parse(datosGuardados);
+
+            document.getElementById("nombres").textContent =
+                datos.nombres || "No registrado";
+
+            document.getElementById("apellidos").textContent =
+                datos.apellidos || "No registrado";
+
+            document.getElementById("correo").textContent =
+                datos.correo || "No registrado";
+
+            document.getElementById("telefono").textContent =
+                datos.telefono || "No registrado";
+
+            document.getElementById("fecha").textContent =
+                datos.fecha || "No registrado";
+
+            document.getElementById("genero").textContent =
+                datos.genero || "No registrado";
+
+            document.getElementById("direccion").textContent =
+                datos.direccion || "No registrado";
+
+        }
+
+    </script>
+
+</body>
+</html>
